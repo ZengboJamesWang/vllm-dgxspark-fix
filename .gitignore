@@ -1,0 +1,6 @@
+# vLLM DGX Spark Fix
+
+__pycache__/
+*.log
+.env
+models/

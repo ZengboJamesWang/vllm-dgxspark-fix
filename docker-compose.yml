@@ -1,0 +1,31 @@
+services:
+  vllm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: vllm-dgxspark:local
+    container_name: vllm-dgxspark
+    ports:
+      - "8000:8000"
+    volumes:
+      # Change this to your actual model path
+      - /path/to/your/model:/models/model:ro
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - VLLM_LOGGING_LEVEL=INFO
+    ipc: host
+    command:
+      - --model
+      - /models/model
+      - --served-model-name
+      - your-model-name
+      - --gpu-memory-utilization
+      - "0.70"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
